@@ -1,3 +1,10 @@
+/** @file
+ * @author Новичков А.В.
+ * @version 1.0
+ * @date 01.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация модуля записи результатов в двоичный файл.
+ */
 #include "datawriter.h"
 #include "errors.h"
 

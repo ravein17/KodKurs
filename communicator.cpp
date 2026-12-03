@@ -1,3 +1,10 @@
+/** @file
+ * @author Новичков А.В.
+ * @version 1.0
+ * @date 01.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация модуля сетевого взаимодействия и аутентификации.
+ */
 #include "communicator.h"
 #include "errors.h"
 
@@ -13,7 +20,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-namespace CPP = CryptoPP;
+namespace CPP = CryptoPP; ///< Сокращенное имя пространства имен библиотеки Crypto++
 
 Communicator::Communicator(const std::string& address,
                            uint16_t port,

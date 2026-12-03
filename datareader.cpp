@@ -1,3 +1,10 @@
+/** @file
+ * @author Новичков А.В.
+ * @version 1.0
+ * @date 01.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация модуля чтения входных данных и файла конфигурации.
+ */
 #include "datareader.h"
 #include "errors.h"
 

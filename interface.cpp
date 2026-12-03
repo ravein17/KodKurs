@@ -1,3 +1,10 @@
+/** @file
+ * @author Новичков А.В.
+ * @version 1.0
+ * @date 01.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Реализация модуля пользовательского интерфейса командной строки.
+ */
 #include "interface.h"
 #include "errors.h"
 
@@ -5,6 +12,11 @@
 #include <sstream>
 #include <unistd.h>
 
+/**
+ * @brief Раскрытие символа '~' в начале пути к файлу.
+ * @param [in] path Исходный путь к файлу.
+ * @return Путь с подставленным значением переменной окружения HOME.
+ */
 static std::string expandHome(const std::string& path)
 {
     if (path.size() >= 2 && path[0] == '~' && path[1] == '/') {

@@ -1,23 +1,57 @@
+/** @file
+ * @author Новичков А.В.
+ * @version 1.0
+ * @date 01.12.2026
+ * @copyright ИБСТ ПГУ
+ * @brief Заголовочный файл модуля пользовательского интерфейса командной строки.
+ */
 #pragma once
 
 #include <cstdint>
 #include <string>
 
+/**
+ * @brief Структура для хранения параметров запуска клиента.
+ * @details Содержит значения обязательных и необязательных параметров,
+ * переданных через командную строку или заданных по умолчанию.
+ */
 struct Params {
-    std::string address;
-    uint16_t port = 33333;
-    std::string inFileName;
-    std::string outFileName;
-    std::string configFileName = "~/.config/vclient.conf";
+    std::string address;                                   ///< Сетевой адрес сервера (ключ -a)
+    uint16_t port = 33333;                                 ///< Порт сервера (ключ -p, по умолчанию 33333)
+    std::string inFileName;                                ///< Путь к входному двоичному файлу (ключ -i)
+    std::string outFileName;                               ///< Путь к выходному двоичному файлу (ключ -o)
+    std::string configFileName = "~/.config/vclient.conf"; ///< Путь к файлу с логином и паролем (ключ -c)
 };
 
+/**
+ * @brief Класс пользовательского интерфейса командной строки.
+ * @details Выполняет разбор аргументов командной строки с помощью POSIX getopt
+ * и формирование справочного сообщения по интерфейсу программы.
+ */
 class UserInterface {
 private:
-    Params params;
+    Params params; ///< Структура с разобранными параметрами программы
 
 public:
+    /**
+     * @brief Разбор параметров командной строки.
+     * @param [in] argc Количество аргументов командной строки.
+     * @param [in] argv Массив строк аргументов командной строки.
+     * @return true, если рабочие параметры разобраны успешно; false, если требуется вывод справки.
+     * @throw InterfaceError При неизвестном ключе, отсутствии обязательных параметров или неверном порте.
+     */
     bool Parser(int argc, char* const argv[]);
+
+    /**
+     * @brief Получение текста справки о пользовательском интерфейсе.
+     * @return Строка с описанием назначения и ключей запуска программы.
+     */
     std::string getDescription() const;
+
+    /**
+     * @brief Получение разобранных параметров работы программы.
+     * @return Копия структуры Params.
+     */
     Params getParams() const {
         return params;
     }
